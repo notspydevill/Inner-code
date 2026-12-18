@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>WHO ARE YOU REALLY? — INNER CODE / 001</title>
+<meta name="description" content="Ten questions. Four types. Discover which one matches you. An entertainment quiz, not a psychological assessment.">
+<style>
+:root{
+  --bg:#05060f;--bg2:#0b1024;--ink:#eef1ff;--mute:#9aa3c7;
+  --purple:#8b5cf6;--cyan:#22d3ee;--line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.055);--r:22px;
+  --font:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:var(--font);color:var(--ink);background:radial-gradient(1200px 700px at 15% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(900px 700px at 110% 110%,rgba(34,211,238,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));background-attachment:fixed;overflow-x:hidden;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;width:44vmax;height:44vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--purple);top:-15vmax;left:-12vmax}
+.bg i:nth-child(2){background:var(--cyan);bottom:-18vmax;right:-14vmax;animation-delay:-8s;opacity:.2}
+.bg i:nth-child(3){background:#4f46e5;top:35%;left:40%;width:26vmax;height:26vmax;animation-delay:-14s;opacity:.14}
+@keyframes drift{to{transform:translate3d(8vmax,5vmax,0) scale(1.15)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.18;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+.app{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+header.brand{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.28em;color:var(--mute);padding:6px 2px 0}
+header.brand b{color:var(--ink);font-weight:600}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.screen{display:none;animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.out{animation:out .25s ease both}
+@keyframes out{to{opacity:0;transform:translateX(-24px)}}
+.back-in{animation:inb .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+/* landing */
+.hero{text-align:center}
+.orb{position:relative;width:min(62vw,260px);aspect-ratio:1;margin:8px auto 30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#c4b5fd 9%,var(--purple) 32%,#312e81 62%,#0b1024 100%);box-shadow:0 0 60px 8px rgba(139,92,246,.55),0 0 140px 40px rgba(34,211,238,.25),inset -18px -22px 50px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-14%;border-radius:50%;border:1px solid rgba(34,211,238,.35);animation:spin 14s linear infinite;border-top-color:transparent;border-left-color:transparent}
+.orb::after{content:"";position:absolute;inset:-28%;border-radius:50%;border:1px dashed rgba(139,92,246,.35);animation:spin 26s linear infinite reverse}
+.orb span{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 65% 70%,rgba(34,211,238,.55),transparent 55%);mix-blend-mode:screen;animation:pulse 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.08)}}
+h1{font-family:var(--display);font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.04;letter-spacing:.02em;font-weight:800;background:linear-gradient(100deg,#fff 10%,#c4b5fd 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:14px auto 0;color:var(--mute);font-size:1.08rem;max-width:30ch}
+.facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 28px}
+.facts li{list-style:none;padding:8px 14px;border:1px solid var(--line);background:var(--glass);border-radius:99px;font-size:.88rem;color:#cfd6f5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;color:#fff;border-radius:16px;padding:16px 28px;min-height:54px;transition:transform .18s,box-shadow .25s,background .25s;touch-action:manipulation}
+.btn.pri{background:linear-gradient(110deg,var(--purple),#6366f1 55%,#0ea5e9);box-shadow:0 10px 30px -8px rgba(99,102,241,.8),inset 0 1px 0 rgba(255,255,255,.3);font-size:1.05rem;letter-spacing:.03em}
+.btn.sec{background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.pri:hover{box-shadow:0 14px 38px -6px rgba(34,211,238,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.note{margin-top:22px;font-size:.78rem;color:var(--mute);max-width:44ch;margin-inline:auto}
+
+/* quiz */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:.9rem;color:var(--mute)}
+.top .count b{color:var(--ink);font-size:1.05rem}
+.back{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:40px;font:inherit;font-size:.9rem;cursor:pointer;transition:opacity .2s,transform .15s}
+.back:hover{transform:translateX(-2px)}
+.back[disabled]{opacity:.3;cursor:not-allowed;transform:none}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:26px}
+.bar div{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 14px var(--cyan);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.q{font-family:var(--display);font-size:clamp(1.4rem,5.6vw,1.95rem);line-height:1.22;font-weight:700;margin-bottom:22px}
+.opts{display:grid;gap:12px;border:0}
+.opt{position:relative;display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px 18px;min-height:64px;font:inherit;color:var(--ink);cursor:pointer;background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -14px rgba(0,0,0,.8);transition:transform .18s,border-color .25s,background .25s,box-shadow .25s}
+.opt:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);background:rgba(255,255,255,.085)}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--cyan);border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
+.opt.sel{border-color:var(--cyan);background:linear-gradient(110deg,rgba(139,92,246,.28),rgba(34,211,238,.18));box-shadow:0 0 0 1px var(--cyan),0 10px 34px -10px rgba(34,211,238,.6)}
+.opt.sel .k{background:var(--cyan);color:#04121a}
+.hint{margin-top:16px;font-size:.82rem;color:var(--mute);text-align:center;min-height:1.3em}
+
+/* result */
+.card{position:relative;border-radius:28px;padding:34px 24px 28px;text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 80px -20px var(--acc,#8b5cf6)}
+.card::before{content:"";position:absolute;width:120%;aspect-ratio:1;left:-10%;top:-70%;background:radial-gradient(circle,var(--acc,#8b5cf6),transparent 62%);opacity:.34;pointer-events:none}
+.card>*{position:relative}
+.tag{font-size:.74rem;letter-spacing:.3em;color:var(--mute)}
+.sym{width:104px;height:104px;margin:18px auto 10px;display:grid;place-items:center;font-size:3.2rem;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),var(--acc) 55%,rgba(0,0,0,.4));box-shadow:0 0 50px var(--acc),inset 0 0 20px rgba(255,255,255,.25);animation:float 6s ease-in-out infinite}
+.rname{font-family:var(--display);font-size:clamp(2rem,9vw,3rem);font-weight:800;letter-spacing:.04em}
+.tagline{color:var(--acc2,var(--cyan));font-style:italic;margin:4px 0 16px;font-size:1.05rem}
+.desc{color:#d5dbf7;text-align:left;font-size:1rem;max-width:56ch;margin:0 auto 20px}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.traits li{list-style:none;padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-weight:600;font-size:.95rem}
+.meter{display:grid;gap:7px;text-align:left;font-size:.78rem;color:var(--mute)}
+.meter div{display:grid;grid-template-columns:78px 1fr 32px;gap:8px;align-items:center}
+.meter em{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;font-style:normal;display:block}
+.meter em i{display:block;height:100%;border-radius:9px;background:var(--c);width:0;transition:width 1s .2s cubic-bezier(.2,.8,.2,1)}
+.foot{margin-top:18px;font-size:.7rem;letter-spacing:.2em;color:var(--mute)}
+.actions{display:grid;gap:12px;margin-top:20px}
+@media(min-width:560px){.actions{grid-template-columns:1fr 1fr}.actions .full{grid-column:1/-1}}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#10162e;border:1px solid var(--cyan);color:var(--ink);padding:12px 20px;border-radius:14px;font-size:.92rem;opacity:0;pointer-events:none;transition:.35s;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;font-size:.72rem;color:var(--mute);padding-top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><div class="grid"></div></div>
+<div class="app">
+  <header class="brand"><b>INNER CODE</b><span>/ 001</span></header>
+  <main>
+    <section class="screen on hero" id="s-intro" aria-labelledby="ttl">
+      <div class="orb" aria-hidden="true"><span></span></div>
+      <h1 id="ttl">WHO ARE YOU REALLY?</h1>
+      <p class="sub">There's more to you than first impressions.</p>
+      <ul class="facts"><li>10 questions</li><li>About 2 minutes</li><li>No sign-up</li></ul>
+      <button class="btn pri" id="start" type="button">Discover My Type</button>
+      <p class="note">An entertainment experience, not a scientific psychological assessment. Nothing you answer is collected or stored.</p>
+    </section>
+
+    <section class="screen" id="s-quiz" aria-live="polite">
+      <div class="top">
+        <button class="back" id="back" type="button" aria-label="Go back to previous question">← Back</button>
+        <span class="count" aria-live="polite">Question <b id="cur">1</b> of 10</span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="pb"><div id="pf"></div></div>
+      <div id="qbox">
+        <h2 class="q" id="qt" tabindex="-1"></h2>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qt"></div>
+      </div>
+      <p class="hint" id="hint">Choose the answer that feels most like you. Keys 1–4 also work.</p>
+    </section>
+
+    <section class="screen" id="s-res" aria-labelledby="rname">
+      <article class="card" id="card">
+        <div class="tag">INNER CODE / 001 · YOUR RESULT</div>
+        <div class="sym" id="rsym" aria-hidden="true"></div>
+        <h2 class="rname" id="rname" tabindex="-1"></h2>
+        <p class="tagline" id="rtag"></p>
+        <p class="desc" id="rdesc"></p>
+        <ul class="traits" id="rtraits"></ul>
+        <div class="meter" id="meter" aria-label="Score breakdown"></div>
+        <div class="foot">FOR ENTERTAINMENT ONLY</div>
+      </article>
+      <div class="actions">
+        <button class="btn pri" id="share" type="button">Share My Result</button>
+        <button class="btn sec" id="dl" type="button">Download Result Card</button>
+        <button class="btn sec full" id="again" type="button">Try Again</button>
+      </div>
+    </section>
+  </main>
+  <footer>Entertainment only. Not a scientific psychological assessment.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var TYPES={
+ spark:{name:"THE SPARK",sym:"✦",c:"#f59e0b",c2:"#fbbf24",tag:"You turn ordinary moments into stories.",
+  desc:"You run on curiosity. New places, strange ideas and unplanned detours energize you, and you rarely say things halfway. People remember how alive a room feels when you're in it. Your gift is starting things and making others brave enough to join. Your challenge is finishing them before the next idea calls.",
+  traits:["Curious","Expressive","Imaginative","Adventurous"]},
+ observer:{name:"THE OBSERVER",sym:"◉",c:"#22d3ee",c2:"#67e8f9",tag:"You notice what everyone else walks past.",
+  desc:"You read between the lines. Before you speak, you've already weighed three angles, and you trust patterns over noise. Quiet doesn't mean absent: you are collecting. Your gift is clarity when things get complicated. Your challenge is acting before you feel fully certain.",
+  traits:["Thoughtful","Analytical","Perceptive","Reflective"]},
+ builder:{name:"THE BUILDER",sym:"⬢",c:"#8b5cf6",c2:"#c4b5fd",tag:"You don't wait for the future. You make it.",
+  desc:"You see a goal and a route to it. You decide, you act, and you adjust as you go. Other people feel steadier when you take the lead because results follow you around. Your gift is turning plans into things that exist. Your challenge is remembering that rest also counts as progress.",
+  traits:["Driven","Practical","Decisive","Goal-oriented"]},
+ anchor:{name:"THE ANCHOR",sym:"❖",c:"#34d399",c2:"#6ee7b7",tag:"You are the reason people feel safe.",
+  desc:"You tune in to people. You remember the small things, show up when it's inconvenient, and hold groups together without announcing it. Loyalty isn't a rule for you, it's your nature. Your gift is making others feel seen. Your challenge is giving yourself the same care you hand out.",
+  traits:["Empathetic","Loyal","Supportive","Considerate"]}
+};
+var ORDER=["spark","observer","builder","anchor"]; // tie-break priority
+var Q=[
+ {q:"A free Saturday with zero plans. What happens?",a:[["spark","I follow whatever sounds fun and see where I end up."],["observer","I dive into a rabbit hole of something I've been wondering about."],["builder","I knock out a project I've been putting off."],["anchor","I check who might need company or a favor."]]},
+ {q:"Your group is lost on a trip. What do you do?",a:[["builder","Pick a direction and commit. Momentum beats debate."],["observer","Study the map and the surroundings before moving."],["spark","Suggest the side street that looks interesting."],["anchor","Make sure everyone is okay and nobody's stressed."]]},
+ {q:"Which compliment would mean the most to you?",a:[["spark","\"You make everything more exciting.\""],["observer","\"You see things nobody else does.\""],["builder","\"You get things done, every time.\""],["anchor","\"I can always count on you.\""]]},
+ {q:"A friend shares a big problem. Your first instinct?",a:[["anchor","Listen fully and let them know they're not alone."],["builder","Help them break it into steps and start fixing it."],["observer","Ask questions to understand what's really going on."],["spark","Lighten the mood, then brainstorm wild alternatives."]]},
+ {q:"Pick the room you'd happily spend hours in.",a:[["observer","A quiet library corner with a great stack of books."],["spark","A buzzing workshop full of half-finished experiments."],["builder","A clean desk with a whiteboard full of goals."],["anchor","A warm kitchen with people talking over food."]]},
+ {q:"When a plan suddenly falls apart, you…",a:[["spark","Improvise. Plan B is usually more fun anyway."],["builder","Reset fast and set a new target."],["observer","Figure out what went wrong so it doesn't repeat."],["anchor","Check how everyone involved is taking it."]]},
+ {q:"What do you quietly judge people on?",a:[["builder","Whether they follow through."],["anchor","Whether they're kind when no one's watching."],["observer","Whether they think before they speak."],["spark","Whether they're willing to try something new."]]},
+ {q:"You get a surprise budget to spend only on yourself. You pick…",a:[["spark","A spontaneous trip to somewhere you've never been."],["builder","Something that upgrades your skills or career."],["observer","A pile of courses, books and gadgets to explore."],["anchor","A great experience you can share with someone you love."]]},
+ {q:"In a group project, you naturally become the…",a:[["builder","Leader who sets the deadlines."],["observer","Strategist who spots the flaws early."],["spark","Idea machine who keeps energy high."],["anchor","Glue who keeps everyone working well together."]]},
+ {q:"At the end of a long day, what recharges you?",a:[["anchor","A good conversation with someone I trust."],["spark","Music, creating something, or a late-night adventure."],["observer","Solitude and time to think things through."],["builder","Checking off one last thing and feeling accomplished."]]}
+];
+
+var $=function(id){return document.getElementById(id)};
+var answers=[],idx=0,result=null,scores={};
+var screens={intro:$("s-intro"),quiz:$("s-quiz"),res:$("s-res")};
+
+function show(name,cls){
+  Object.keys(screens).forEach(function(k){screens[k].classList.remove("on")});
+  screens[name].classList.add("on");
+  window.scrollTo(0,0);
+}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function render(dir){
+  var item=Q[idx],box=$("qbox");
+  $("cur").textContent=idx+1;
+  $("qt").textContent=item.q;
+  var pb=$("pb");pb.setAttribute("aria-valuenow",idx);
+  $("pf").style.width=(idx/Q.length*100)+"%";
+  $("back").disabled=idx===0;
+  var o=$("opts");o.innerHTML="";
+  item.a.forEach(function(opt,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.setAttribute("role","radio");
+    var chosen=answers[idx]===i;
+    b.setAttribute("aria-checked",chosen);if(chosen)b.classList.add("sel");
+    b.innerHTML='<span class="k" aria-hidden="true">'+(i+1)+'</span><span>'+esc(opt[1])+'</span>';
+    b.addEventListener("click",function(){choose(i,b)});
+    o.appendChild(b);
+  });
+  box.classList.remove("back-in");void box.offsetWidth;
+  box.style.animation="none";void box.offsetWidth;
+  box.style.animation="";
+  box.className=dir==="back"?"back-in":"";
+  if(!dir)box.className="";
+  $("hint").textContent=idx===Q.length-1?"Last one. Your type is waiting.":"Choose the answer that feels most like you. Keys 1–4 also work.";
+}
+var locked=false;
+function choose(i,btn){
+  if(locked)return;locked=true;
+  answers[idx]=i;
+  Array.prototype.forEach.call($("opts").children,function(c){c.classList.remove("sel");c.setAttribute("aria-checked","false")});
+  btn.classList.add("sel");btn.setAttribute("aria-checked","true");
+  $("pf").style.width=((idx+1)/Q.length*100)+"%";
+  setTimeout(function(){
+    var box=$("qbox");
+    box.className="out";
+    setTimeout(function(){
+      if(idx<Q.length-1){idx++;render();box.className="";box.style.animation="in .45s both";}
+      else finish();
+      locked=false;
+    },230);
+  },260);
+}
+function tally(){
+  scores={spark:0,observer:0,builder:0,anchor:0};
+  answers.forEach(function(a,q){if(a!==undefined)scores[Q[q].a[a][0]]++});
+  var best=ORDER[0];
+  ORDER.forEach(function(t){if(scores[t]>scores[best])best=t});
+  return best;
+}
+function finish(){
+  if(answers.filter(function(a){return a!==undefined}).length<Q.length){
+    idx=answers.findIndex(function(a){return a===undefined});render();toast("Please answer every question.");return;
+  }
+  result=tally();var t=TYPES[result];
+  var card=$("card");card.style.setProperty("--acc",t.c);card.style.setProperty("--acc2",t.c2);
+  $("rsym").textContent=t.sym;$("rname").textContent=t.name;$("rtag").textContent=t.tag;$("rdesc").textContent=t.desc;
+  $("rtraits").innerHTML=t.traits.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
+  $("meter").innerHTML=ORDER.map(function(k){
+    return'<div><span>'+esc(TYPES[k].name.replace("THE ",""))+'</span><em><i style="--c:'+TYPES[k].c+'" data-w="'+scores[k]*10+'"></i></em><span>'+scores[k]*10+'%</span></div>';
+  }).join("");
+  screens.quiz.classList.remove("on");show("res");
+  setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll("#meter i"),function(i){i.style.width=i.dataset.w+"%"})},60);
+  $("rname").focus({preventScroll:true});
+}
+function start(){answers=[];idx=0;result=null;locked=false;show("quiz");render();$("qt").focus({preventScroll:true})}
+function back(){if(idx>0&&!locked){idx--;render("back")}}
+
+var tt;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
+
+function shareText(){
+  var t=TYPES[result];
+  return "I got "+t.name+" on WHO ARE YOU REALLY? — "+t.tag+" Find your type (INNER CODE / 001).";
+}
+function copyText(s){
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(s)}
+  return new Promise(function(res,rej){
+    try{var ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand("copy");document.body.removeChild(ta);ok?res():rej()}catch(e){rej(e)}
+  });
+}
+function share(){
+  if(!result)return;
+  var text=shareText(),url=location.protocol.indexOf("http")===0?location.href:undefined;
+  var fallback=function(){copyText(text+(url?" "+url:"")).then(function(){toast("Result copied to clipboard")},function(){toast("Sharing isn't supported here. Try downloading the card.")})};
+  if(navigator.share){
+    var data={title:"WHO ARE YOU REALLY?",text:text};if(url)data.url=url;
+    // try sharing image too if supported
+    makeCanvas().then(function(cv){
+      return new Promise(function(res){cv.toBlob(function(b){res(b)},"image/png")});
+    }).then(function(blob){
+      try{
+        if(blob&&window.File){var f=new File([blob],"inner-code-001.png",{type:"image/png"});
+          if(navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f]}
+      }catch(e){}
+      return navigator.share(data);
+    }).catch(function(e){if(e&&e.name==="AbortError")return;fallback()});
+  }else fallback();
+}
+
+/* canvas card */
+function wrap(ctx,text,x,y,maxW,lh,maxLines){
+  var words=text.split(" "),line="",lines=[];
+  words.forEach(function(w){var test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test});
+  if(line)lines.push(line);
+  if(maxLines&&lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s?\S*$/,"…")}
+  lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lh)});
+  return y+lines.length*lh;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function makeCanvas(){
+  return new Promise(function(resolve,reject){
+    try{
+      var W=1080,H=1350,t=TYPES[result],cv=document.createElement("canvas");cv.width=W;cv.height=H;
+      var c=cv.getContext("2d"),F='"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif';
+      var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1024");g.addColorStop(1,"#05060f");c.fillStyle=g;c.fillRect(0,0,W,H);
+      var r1=c.createRadialGradient(150,100,0,150,100,700);r1.addColorStop(0,"rgba(139,92,246,.4)");r1.addColorStop(1,"rgba(139,92,246,0)");c.fillStyle=r1;c.fillRect(0,0,W,H);
+      var r2=c.createRadialGradient(960,1250,0,960,1250,700);r2.addColorStop(0,"rgba(34,211,238,.3)");r2.addColorStop(1,"rgba(34,211,238,0)");c.fillStyle=r2;c.fillRect(0,0,W,H);
+      c.strokeStyle="rgba(255,255,255,.05)";c.lineWidth=1;
+      for(var i=0;i<W;i+=60){c.beginPath();c.moveTo(i,0);c.lineTo(i,H);c.stroke()}
+      for(var j=0;j<H;j+=60){c.beginPath();c.moveTo(0,j);c.lineTo(W,j);c.stroke()}
+      // card
+      c.save();c.shadowColor=t.c;c.shadowBlur=80;rr(c,70,70,W-140,H-140,48);c.fillStyle="rgba(255,255,255,.06)";c.fill();c.restore();
+      rr(c,70,70,W-140,H-140,48);c.strokeStyle="rgba(255,255,255,.2)";c.lineWidth=2;c.stroke();
+      c.textAlign="center";c.fillStyle="#9aa3c7";c.font="600 26px "+F;
+      if("letterSpacing"in c)c.letterSpacing="8px";
+      c.fillText("INNER CODE / 001",W/2,150);
+      if("letterSpacing"in c)c.letterSpacing="0px";
+      // orb
+      var cy=330,og=c.createRadialGradient(W/2-40,cy-50,6,W/2,cy,120);og.addColorStop(0,"#fff");og.addColorStop(.35,t.c);og.addColorStop(1,"#0b1024");
+      c.save();c.shadowColor=t.c;c.shadowBlur=90;c.beginPath();c.arc(W/2,cy,115,0,Math.PI*2);c.fillStyle=og;c.fill();c.restore();
+      c.fillStyle="#fff";c.font="700 110px "+F;c.textBaseline="middle";c.fillText(t.sym,W/2,cy+4);c.textBaseline="alphabetic";
+      // name
+      c.fillStyle="#fff";c.font="800 92px "+F;c.fillText(t.name,W/2,560);
+      c.fillStyle=t.c2;c.font="italic 34px "+F;wrap(c,t.tag,W/2,620,800,44,2);
+      // desc
+      c.fillStyle="#d5dbf7";c.font="30px "+F;c.textAlign="center";
+      wrap(c,t.desc,W/2,730,800,44,5);
+      // traits
+      c.font="700 30px "+F;
+      t.traits.forEach(function(tr,i){
+        var x=130+(i%2)*430,y=975+Math.floor(i/2)*84;
+        rr(c,x,y,390,64,32);c.fillStyle="rgba(0,0,0,.35)";c.fill();c.strokeStyle=t.c;c.lineWidth=2;c.stroke();
+        c.fillStyle="#fff";c.fillText(tr,x+195,y+43);
+      });
+      c.fillStyle="#9aa3c7";c.font="600 24px "+F;
+      if("letterSpacing"in c)c.letterSpacing="5px";
+      c.fillText("WHO ARE YOU REALLY?",W/2,1220);
+      c.font="22px "+F;if("letterSpacing"in c)c.letterSpacing="2px";
+      c.fillText("Entertainment only. Not a psychological assessment.",W/2,1262);
+      resolve(cv);
+    }catch(e){reject(e)}
+  });
+}
+function download(){
+  if(!result)return;
+  makeCanvas().then(function(cv){
+    var name="inner-code-001-"+result+".png";
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        if(!blob){toast("Couldn't create the image on this browser.");return}
+        var u=URL.createObjectURL(blob),a=document.createElement("a");
+        a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("Result card saved");
+      },"image/png");
+    }else{
+      var a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);toast("Result card saved");
+    }
+  }).catch(function(){toast("Couldn't create the image on this browser.")});
+}
+
+$("start").addEventListener("click",start);
+$("back").addEventListener("click",back);
+$("share").addEventListener("click",share);
+$("dl").addEventListener("click",download);
+$("again").addEventListener("click",function(){screens.res.classList.remove("on");start()});
+document.addEventListener("keydown",function(e){
+  if(!screens.quiz.classList.contains("on")||e.ctrlKey||e.metaKey||e.altKey)return;
+  var n=parseInt(e.key,10);
+  if(n>=1&&n<=4){var b=$("opts").children[n-1];if(b)b.click()}
+  else if(e.key==="ArrowLeft"||e.key==="Backspace"&&document.activeElement===document.body){back()}
+});
+})();
+</script>
+</body>
+</html>
